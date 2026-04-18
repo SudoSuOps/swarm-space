@@ -1,0 +1,8 @@
+# SwarmSpace edge plane — minimal deps for Recorder/Scout Bees.
+# No FastAPI / Uvicorn / Jinja: edge has no HTTP server, just the skill chain
+# + filesystem queue + urllib upload.
+pydantic==2.9.2
+sqlalchemy==2.0.36
+scikit-learn==1.5.2
+numpy==2.1.3
+networkx==3.4.2

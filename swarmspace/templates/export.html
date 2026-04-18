@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Export · SwarmSpace{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Honey Forge — JSONL Export</h1>
+  <p class="muted small">Datasets are written to <code>./exports/</code> and surfaced via the response.</p>
+  <form id="export-form" class="form">
+    <label>Mode
+      <select name="mode">
+        <option value="qa">qa</option>
+        <option value="claim_class">claim_class</option>
+        <option value="objection_response">objection_response</option>
+        <option value="narrative_fact">narrative_fact</option>
+        <option value="stance">stance</option>
+        <option value="speaker_profile">speaker_profile</option>
+        <option value="market_memo">market_memo</option>
+      </select>
+    </label>
+    <label>Min signal <input type="number" name="min_signal" min="0" max="1" step="0.05" value="0.5"></label>
+    <label>Max truth-risk <input type="number" name="max_truth_risk" min="0" max="1" step="0.05" value="0.6"></label>
+    <label>Grades
+      <select name="grades" multiple size="5">
+        <option value="genesis" selected>genesis</option>
+        <option value="honey" selected>honey</option>
+        <option value="cluster">cluster</option>
+        <option value="cell">cell</option>
+        <option value="propolis">propolis</option>
+      </select>
+    </label>
+    <label>Limit (optional) <input type="number" name="limit" placeholder="all"></label>
+    <button type="submit">Export</button>
+  </form>
+  <pre id="export-result" class="explain"></pre>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/export.js"></script>
+{% endblock %}

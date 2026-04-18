@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ speaker.handle }} · SwarmSpace{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ speaker.display_name or speaker.handle }}</h1>
+  <p class="muted">{{ speaker.handle }}</p>
+  <table class="kv">
+    <tr><th>Appearances</th><td>{{ speaker.total_appearances }}</td></tr>
+    <tr><th>Avg signal</th><td>{{ '%.2f'|format(speaker.avg_signal_score) }}</td></tr>
+    <tr><th>Avg novelty</th><td>{{ '%.2f'|format(speaker.avg_novelty) }}</td></tr>
+    <tr><th>Avg truth-risk</th><td>{{ '%.2f'|format(speaker.avg_truth_risk) }}</td></tr>
+    <tr><th>Avg conviction</th><td>{{ '%.2f'|format(speaker.avg_conviction) }}</td></tr>
+    <tr><th>Avg influence</th><td>{{ '%.2f'|format(speaker.avg_influence) }}</td></tr>
+    <tr><th>Signal / noise</th><td>{{ '%.2f'|format(speaker.signal_to_noise) }}</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Strongest blocks</h2>
+  <div class="blocks">
+    {% for b in blocks %}
+      <details class="block" style="border-left:4px solid {{ b.grade|grade_color }};">
+        <summary>
+          <span class="block-seq">#{{ b.seq }}</span>
+          <span class="pill" style="background:{{ b.grade|grade_color }};color:#111;">{{ b.grade }}</span>
+          <span class="muted small">sig {{ '%.2f'|format(b.signal_score) }} · nov {{ '%.2f'|format(b.novelty) }}</span>
+          <a class="muted small" href="/spaces/{{ b.space_id }}">space →</a>
+        </summary>
+        <p>{{ b.cleaned_text }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

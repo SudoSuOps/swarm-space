@@ -1,0 +1,169 @@
+"""Skill: space_signal_memo — analyst memo from graph state for a Space.
+
+Deterministic markdown. No LLM in v1. Sections:
+    - What mattered (top honey blocks)
+    - Who shaped the room (top speakers by influence + dominance)
+    - Narratives in motion
+    - Recurring claims
+    - Signal vs noise
+"""
+
+from __future__ import annotations
+
+from sqlalchemy import select
+
+from ..models.tables import Block, Claim, Edge, Narrative, Quote, Space, Speaker
+from .base import Skill, SkillContext, SkillResult, register
+
+
+def _voice_summary(block: Block) -> str:
+    v = (block.score_explain or {}).get("voice")
+    if not v:
+        return ""
+    return (
+        f" · voice conviction {v.get('conviction', 0):.2f}"
+        f" / hype {v.get('hype', 0):.2f}"
+        f" / dominance {v.get('dominance', 0):.2f}"
+    )
+
+
+def build_memo(db, space_id: str) -> str:
+    space = db.get(Space, space_id)
+    if not space:
+        return f"# Memo\n\nSpace `{space_id}` not found."
+
+    blocks = list(db.scalars(select(Block).where(Block.space_id == space_id)))
+    speaker_ids = {b.speaker_id for b in blocks if b.speaker_id}
+    speakers = {s.id: s for s in db.scalars(select(Speaker).where(Speaker.id.in_(speaker_ids)))}
+
+    top_blocks = sorted(blocks, key=lambda b: b.signal_score, reverse=True)[:3]
+    by_speaker = sorted(
+        speakers.values(),
+        key=lambda s: (s.avg_influence, s.avg_signal_score),
+        reverse=True,
+    )[:3]
+
+    block_ids = [b.id for b in blocks]
+    claim_edges = db.scalars(
+        select(Edge).where(
+            Edge.relation == "appeared_in",
+            Edge.dst_type == "block",
+            Edge.dst_id.in_(block_ids),
+            Edge.src_type == "claim",
+        )
+    ).all()
+    claim_ids = {e.src_id for e in claim_edges}
+    claims = list(db.scalars(select(Claim).where(Claim.id.in_(claim_ids))))
+    recurring = sorted(
+        [c for c in claims if c.recurrence_count > 1],
+        key=lambda c: c.recurrence_count,
+        reverse=True,
+    )[:5]
+
+    narrative_ids = {
+        e.src_id
+        for e in db.scalars(
+            select(Edge).where(
+                Edge.relation == "includes",
+                Edge.src_type == "narrative",
+                Edge.dst_type == "claim",
+                Edge.dst_id.in_(claim_ids),
+            )
+        )
+    }
+    narratives = list(db.scalars(select(Narrative).where(Narrative.id.in_(narrative_ids))))
+
+    quotes = list(db.scalars(select(Quote).where(Quote.block_id.in_(block_ids)).order_by(Quote.quote_score.desc())))[:3]
+
+    honey = sum(1 for b in blocks if b.grade in {"genesis", "honey"})
+    propolis = sum(1 for b in blocks if b.grade == "propolis")
+
+    out = []
+    out.append(f"# Signal Memo — {space.title}")
+    if space.host:
+        out.append(f"_host {space.host} · {space.platform} · {space.recorded_at}_")
+    out.append("")
+
+    out.append("## What mattered")
+    if top_blocks:
+        for b in top_blocks:
+            sp = speakers.get(b.speaker_id)
+            handle = sp.handle if sp else "—"
+            out.append(
+                f"- **{handle}** · {b.topic_guess or 'untyped'} · "
+                f"sig {b.signal_score:.2f} ({b.grade}){_voice_summary(b)}"
+            )
+            out.append(f"  > {b.summary}")
+    else:
+        out.append("- (no scored blocks yet)")
+    out.append("")
+
+    out.append("## Who shaped the room")
+    if by_speaker:
+        for s in by_speaker:
+            out.append(
+                f"- **{s.handle}** — influence {s.avg_influence:.2f}, signal {s.avg_signal_score:.2f}, "
+                f"truth-risk {s.avg_truth_risk:.2f}, S/N {s.signal_to_noise:.2f}"
+            )
+            if s.notes:
+                out.append(f"  · {s.notes}")
+    else:
+        out.append("- (no speakers detected)")
+    out.append("")
+
+    out.append("## Narratives in motion")
+    if narratives:
+        for n in narratives:
+            out.append(
+                f"- **{n.label}** — momentum {n.momentum_score:.2f}, "
+                f"controversy {n.controversy_score:.2f}, ×{n.recurrence_count}"
+            )
+    else:
+        out.append("- (no recurring narratives detected — single-episode signal only)")
+    out.append("")
+
+    out.append("## Recurring claims")
+    if recurring:
+        for c in recurring:
+            out.append(
+                f"- ×{c.recurrence_count} · tr {c.truth_risk:.2f} · {c.text}"
+            )
+    else:
+        out.append("- (no claims have recurred yet — first appearance in the graph)")
+    out.append("")
+
+    out.append("## Quote-worthy")
+    for q in quotes:
+        out.append(f"- _{q.text}_")
+    if not quotes:
+        out.append("- (none)")
+    out.append("")
+
+    out.append("## Signal vs noise")
+    total = max(1, len(blocks))
+    out.append(
+        f"- {honey}/{total} Honey blocks ({100 * honey / total:.0f}%), {propolis} Propolis"
+    )
+    out.append(f"- {len(claims)} claim(s) extracted, {len(recurring)} recurring across the graph")
+    out.append("")
+    out.append("_Generated by SwarmSpace · skill:`space_signal_memo` · v0.1.0_")
+    return "\n".join(out)
+
+
+@register
+class SpaceSignalMemo:
+    name = "space_signal_memo"
+    version = "0.1.0"
+    profile_tags = ("main",)
+
+    def run(self, ctx: SkillContext) -> SkillResult:
+        db = ctx.state.get("db")
+        space_id = ctx.inputs.get("space_id")
+        if db is None or not space_id:
+            return SkillResult(ok=False, errors=["signal_memo requires db + space_id"])
+        memo = build_memo(db, space_id)
+        return SkillResult(
+            ok=True,
+            outputs={"memo_markdown": memo, "space_id": space_id},
+            receipts={"skill": self.name, "space_id": space_id, "chars": len(memo)},
+        )

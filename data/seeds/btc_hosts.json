@@ -1,0 +1,122 @@
+[
+  {
+    "handle": "MarioNawfal",
+    "display_name": "Mario Nawfal",
+    "aliases": [],
+    "profile_url": "https://x.com/MarioNawfal",
+    "recurring_topics": ["bitcoin", "crypto", "macro", "news", "town-hall"],
+    "narrative_bias": "crypto-bull",
+    "tags": ["host", "btc", "tier1"],
+    "notes": "Crypto Town Hall + daily Spaces — biggest by reach. Source: Grok 2026-04 high-signal pull."
+  },
+  {
+    "handle": "martypartymusic",
+    "display_name": "MartyParty",
+    "aliases": [],
+    "profile_url": "https://x.com/martypartymusic",
+    "recurring_topics": ["bitcoin", "interviews", "quantum-safe-btc"],
+    "narrative_bias": "btc-deep-dive",
+    "tags": ["host", "btc", "tier1"],
+    "notes": "Top-tier Bitcoin interviews + technical deep dives."
+  },
+  {
+    "handle": "CryptoBrekkie",
+    "display_name": "Crypto Brekkie",
+    "aliases": [],
+    "profile_url": "https://x.com/CryptoBrekkie",
+    "recurring_topics": ["bitcoin", "macro", "community"],
+    "narrative_bias": "btc-bull",
+    "tags": ["host", "btc"],
+    "notes": "BTC Twitter daily vibes + macro takes."
+  },
+  {
+    "handle": "APompliano",
+    "display_name": "Anthony Pompliano",
+    "aliases": ["Pomp"],
+    "profile_url": "https://x.com/APompliano",
+    "recurring_topics": ["bitcoin", "macro", "institutional", "investing"],
+    "narrative_bias": "btc-institutional",
+    "tags": ["host", "btc", "tier1"],
+    "notes": "Pomp Investments. Macro + BTC institutional insights."
+  },
+  {
+    "handle": "BitcoinMagazine",
+    "display_name": "Bitcoin Magazine",
+    "aliases": [],
+    "profile_url": "https://x.com/BitcoinMagazine",
+    "recurring_topics": ["bitcoin", "news", "events", "education"],
+    "narrative_bias": "btc-maximalist",
+    "tags": ["host", "btc", "publication"],
+    "notes": "Official Bitcoin Magazine Spaces."
+  },
+  {
+    "handle": "MartyBent",
+    "display_name": "Marty Bent",
+    "aliases": [],
+    "profile_url": "https://x.com/MartyBent",
+    "recurring_topics": ["bitcoin", "philosophy", "freedom", "long-term"],
+    "narrative_bias": "btc-maximalist",
+    "tags": ["host", "btc", "tier1"],
+    "notes": "TFTC. Bitcoin philosophy and freedom narratives."
+  },
+  {
+    "handle": "DocumentingBTC",
+    "display_name": "Documenting Bitcoin",
+    "aliases": [],
+    "profile_url": "https://x.com/DocumentingBTC",
+    "recurring_topics": ["bitcoin", "history", "community"],
+    "narrative_bias": "btc-maximalist",
+    "tags": ["host", "btc"],
+    "notes": "Historic moments + community-driven Spaces."
+  },
+  {
+    "handle": "scottmelker",
+    "display_name": "Scott Melker",
+    "aliases": ["Wolf of All Streets"],
+    "profile_url": "https://x.com/scottmelker",
+    "recurring_topics": ["trading", "crypto-markets", "analysis"],
+    "narrative_bias": "trader-balanced",
+    "tags": ["host", "btc", "tier1"],
+    "notes": "Trading + balanced crypto markets analysis."
+  },
+  {
+    "handle": "LayahHeilpern",
+    "display_name": "Layah Heilpern",
+    "aliases": [],
+    "profile_url": "https://x.com/LayahHeilpern",
+    "recurring_topics": ["bitcoin", "news", "analysis"],
+    "narrative_bias": "btc-bull",
+    "tags": ["host", "btc"],
+    "notes": "Strong voice in crypto news/analysis."
+  },
+  {
+    "handle": "natbrunell",
+    "display_name": "Natalie Brunell",
+    "aliases": [],
+    "profile_url": "https://x.com/natbrunell",
+    "recurring_topics": ["bitcoin", "interviews", "education"],
+    "narrative_bias": "btc-maximalist",
+    "tags": ["host", "btc"],
+    "notes": "Coin Stories podcast host."
+  },
+  {
+    "handle": "Z_Humphries",
+    "display_name": "Zack Humphries",
+    "aliases": [],
+    "profile_url": "https://x.com/Z_Humphries",
+    "recurring_topics": ["bitcoin", "on-chain", "technical"],
+    "narrative_bias": "btc-on-chain",
+    "tags": ["host", "btc"],
+    "notes": "On-chain + technical Bitcoin analysis."
+  },
+  {
+    "handle": "LTCFoundation",
+    "display_name": "Litecoin Foundation",
+    "aliases": [],
+    "profile_url": "https://x.com/LTCFoundation",
+    "recurring_topics": ["litecoin", "altcoin", "ecosystem"],
+    "narrative_bias": "altcoin",
+    "tags": ["host", "altcoin"],
+    "notes": "Project-side ecosystem Spaces."
+  }
+]

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}MCP · SwarmSpace{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>MCP &amp; Skill Registry</h1>
+  <p class="muted small">Everything callable across edge, main, and the MCP boundary.</p>
+  <p>
+    <span class="pill">transport: json-rpc 2.0 / stdio</span>
+    <code>python -m scripts.mcp_stdio</code>
+  </p>
+</section>
+
+<section class="grid grid-2">
+  <div class="card">
+    <h2>Skills · {{ skills|length }}</h2>
+    <table>
+      <thead><tr><th>name</th><th>v</th><th>profiles</th></tr></thead>
+      <tbody>
+        {% for s in skills %}
+        <tr>
+          <td><code>{{ s.name }}</code></td>
+          <td>{{ s.version }}</td>
+          <td>{% for p in s.profile_tags %}<span class="pill">{{ p }}</span>{% endfor %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Source plugins · {{ plugins|length }}</h2>
+    <table>
+      <thead><tr><th>name</th><th>platform</th><th>v</th></tr></thead>
+      <tbody>
+        {% for p in plugins %}
+        <tr><td><code>{{ p.name }}</code></td><td>{{ p.platform }}</td><td>{{ p.version }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>MCP tools · {{ tools|length }}</h2>
+  <table>
+    <thead><tr><th>tool</th><th>description</th></tr></thead>
+    <tbody>
+      {% for t in tools %}
+      <tr><td><code>{{ t.name }}</code></td><td>{{ t.description }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

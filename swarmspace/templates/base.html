@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}SwarmSpace{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="/">SwarmSpace</a>
+      <span class="tag">a conversational intelligence graph for the public square</span>
+    </div>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/graph">Graph</a>
+      <a href="/export">Export</a>
+      <a href="/edge">Edge</a>
+      <a href="/mcp">MCP</a>
+      <a href="/docs" target="_blank">API</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <span>SwarmSpace v0.1 · public-square intelligence · Honey Graph · Honey Forge · Tribunal</span>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

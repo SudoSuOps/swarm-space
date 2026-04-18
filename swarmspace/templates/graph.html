@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Graph · SwarmSpace{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Honey Graph — the public square as a network</h1>
+  <div class="filters">
+    <label><input type="checkbox" data-type="speaker" checked> speaker</label>
+    <label><input type="checkbox" data-type="topic" checked> topic</label>
+    <label><input type="checkbox" data-type="claim" checked> claim</label>
+    <label><input type="checkbox" data-type="narrative" checked> narrative</label>
+    <label><input type="checkbox" data-type="space"> space</label>
+    <label><input type="checkbox" data-type="block"> block</label>
+    <label>min score <input type="range" id="min-score" min="0" max="1" step="0.05" value="0"> <span id="min-score-val">0.00</span></label>
+    <label>max truth-risk <input type="range" id="max-tr" min="0" max="1" step="0.05" value="1"> <span id="max-tr-val">1.00</span></label>
+    <button id="apply">Apply</button>
+  </div>
+</section>
+<section class="card graph-host">
+  <div id="cy"></div>
+  <aside id="inspector"><p class="muted">Click a node to inspect.</p></aside>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="/static/js/graph.js"></script>
+{% endblock %}

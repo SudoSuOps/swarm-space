@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · SwarmSpace{% endblock %}
+{% block content %}
+<section class="grid grid-3">
+  <div class="card">
+    <div class="metric">
+      <span class="metric-num">{{ total_blocks }}</span>
+      <span class="metric-label">Blocks ingested</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="metric">
+      <span class="metric-num honey">{{ honey }}</span>
+      <span class="metric-label">Honey blocks</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="metric">
+      <span class="metric-num propolis">{{ propolis }}</span>
+      <span class="metric-label">Propolis blocks</span>
+    </div>
+  </div>
+</section>
+
+<section class="grid grid-2">
+  <div class="card">
+    <h2>Recent Spaces &amp; Episodes</h2>
+    {% if spaces %}
+    <table>
+      <thead><tr><th>Title</th><th>Host</th><th>Blocks</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for s in spaces %}
+        <tr>
+          <td><a href="/spaces/{{ s.id }}">{{ s.title }}</a></td>
+          <td>{{ s.host or '—' }}</td>
+          <td>{{ block_counts.get(s.id, 0) }}</td>
+          <td><span class="pill">{{ s.ingestion_status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No Spaces yet. Drop in a transcript from an X Space, YouTube video, or podcast — POST it to <code>/api/spaces/ingest</code>, or run <code>python -m scripts.seed</code> to load the demo.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Recurring Voices</h2>
+    <table>
+      <thead><tr><th>Handle</th><th>Apps</th><th>Sig</th><th>Nov</th><th>TR</th><th>SNR</th></tr></thead>
+      <tbody>
+        {% for s in speakers %}
+        <tr>
+          <td><a href="/speakers/{{ s.id }}">{{ s.handle }}</a></td>
+          <td>{{ s.total_appearances }}</td>
+          <td>{{ '%.2f'|format(s.avg_signal_score) }}</td>
+          <td>{{ '%.2f'|format(s.avg_novelty) }}</td>
+          <td>{{ '%.2f'|format(s.avg_truth_risk) }}</td>
+          <td>{{ '%.2f'|format(s.signal_to_noise) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid grid-2">
+  <div class="card">
+    <h2>What the Square is Talking About</h2>
+    <ul class="chips">
+      {% for t in topics %}
+        <li class="chip"><a href="/topics/{{ t.id }}">{{ t.canonical_name }}</a><span class="chip-num">{{ '%.2f'|format(t.recurrence_score or t.emergence_score) }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Latest Claims on the Wire</h2>
+    <ul class="claims">
+      {% for c in claims %}
+        <li>
+          <span class="badge {{ c.claim_type }}">{{ c.claim_type }}</span>
+          {{ c.text }}
+          <span class="muted small">tr {{ '%.2f'|format(c.truth_risk) }} · nov {{ '%.2f'|format(c.novelty) }} · ×{{ c.recurrence_count }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

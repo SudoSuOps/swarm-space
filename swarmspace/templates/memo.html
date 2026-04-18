@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ space.title }} · Signal Memo · SwarmSpace{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Signal Memo</h1>
+  <p class="muted small"><a href="/spaces/{{ space.id }}">{{ space.title }}</a> · host {{ space.host or '—' }}</p>
+  <p>
+    <a class="pill" href="/api/memo/{{ space.id }}" target="_blank">raw markdown</a>
+  </p>
+  <pre class="memo">{{ memo_md }}</pre>
+</section>
+{% endblock %}

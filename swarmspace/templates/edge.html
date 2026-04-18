@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Edge Plane · SwarmSpace{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Edge Plane</h1>
+  <p class="muted small">Recorder/Scout Bees on Jetson, Orin Nano, ZimaBoard. Filesystem-only queue at <code>{{ queue_root }}</code>.</p>
+
+  <div class="grid grid-3">
+    <div class="metric"><span class="metric-num">{{ stats.inbox }}</span><span class="metric-label">inbox</span></div>
+    <div class="metric"><span class="metric-num">{{ stats.pending }}</span><span class="metric-label">pending</span></div>
+    <div class="metric"><span class="metric-num honey">{{ stats.sent }}</span><span class="metric-label">sent</span></div>
+  </div>
+  <p class="muted small">failed: {{ stats.failed }}</p>
+</section>
+
+<section class="grid grid-2">
+  <div class="card">
+    <h2>Recently synced</h2>
+    {% if recent_sent %}
+    <table>
+      <thead><tr><th>Job</th><th>Ref</th></tr></thead>
+      <tbody>
+        {% for item in recent_sent %}
+        <tr><td><code>{{ item.job_id }}</code></td><td>{{ item.ref }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">No items synced yet.</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>Recently failed</h2>
+    {% if recent_failed %}
+    <table>
+      <thead><tr><th>Job</th><th>Ref</th></tr></thead>
+      <tbody>
+        {% for item in recent_failed %}
+        <tr><td><code>{{ item.job_id }}</code></td><td>{{ item.ref }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">No failures.</p>{% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Bee CLI</h2>
+  <pre>python -m scripts.run_edge --queue {{ queue_root }} --upstream http://main:8090 --enqueue &lt;url|file&gt;
+python -m scripts.run_edge --queue {{ queue_root }} --upstream http://main:8090 --once
+python -m scripts.run_edge --queue {{ queue_root }} --upstream http://main:8090            # loop forever</pre>
+</section>
+{% endblock %}

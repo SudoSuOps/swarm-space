@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenv
+.venv/
+venv/
+env/
+
+# Local DB + caches
+data/swarmspace.db
+data/swarmspace.db-journal
+data/swarmspace.db-shm
+data/swarmspace.db-wal
+
+# Edge queue (per-host runtime state)
+data/edge_queue/
+edge_queue/
+
+# Exports (artifacts, not source)
+exports/*
+!exports/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Secrets — never commit
+*.env
+.env
+.env.*
+*.key
+*.pem
+secrets/

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.canonical_name }} · Topic · SwarmSpace{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ topic.canonical_name }}</h1>
+  <p class="muted small">topic · {{ topic.id }}</p>
+
+  <div class="grid grid-3">
+    <div class="metric">
+      <span class="metric-num">{{ '%.2f'|format(topic.emergence_score or 0.0) }}</span>
+      <span class="metric-label">emergence</span>
+    </div>
+    <div class="metric">
+      <span class="metric-num">{{ '%.2f'|format(topic.recurrence_score or 0.0) }}</span>
+      <span class="metric-label">recurrence</span>
+    </div>
+    <div class="metric">
+      <span class="metric-num">{{ topic.category or '—' }}</span>
+      <span class="metric-label">category</span>
+    </div>
+  </div>
+
+  {% if topic.aliases %}
+  <p><strong>Aliases:</strong>
+    {% for a in topic.aliases %}<span class="pill">{{ a }}</span>{% endfor %}
+  </p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Voices on this topic</h2>
+  {% if speakers %}
+    <ul class="chips">
+      {% for s in speakers.values() %}
+        <li class="chip"><a href="/speakers/{{ s.id }}">{{ s.handle }}</a><span class="chip-num">{{ '%.2f'|format(s.avg_signal_score) }}</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No speaker edges recorded yet.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Top blocks · {{ blocks|length }} total</h2>
+  {% if blocks %}
+  <table>
+    <thead><tr><th>Speaker</th><th>Summary</th><th>Grade</th><th>Sig</th><th></th></tr></thead>
+    <tbody>
+      {% for b in blocks[:50] %}
+      <tr>
+        <td>{{ speakers[b.speaker_id].handle if b.speaker_id in speakers else '—' }}</td>
+        <td>{{ b.summary or b.cleaned_text[:120] }}</td>
+        <td><span class="pill" style="background: {{ b.grade|grade_color }}; color:#111;">{{ b.grade }}</span></td>
+        <td>{{ '%.2f'|format(b.signal_score or 0.0) }}</td>
+        <td><a href="/spaces/{{ b.space_id }}#block-{{ b.id }}">open →</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No blocks discuss this topic.</p>
+  {% endif %}
+</section>
+{% endblock %}

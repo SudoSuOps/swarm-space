@@ -1,0 +1,52 @@
+[
+  {
+    "handle": "NorthstarBrain",
+    "display_name": "Northstar",
+    "aliases": [],
+    "profile_url": "https://x.com/NorthstarBrain",
+    "recurring_topics": ["ai", "roundtable", "deep-discussion"],
+    "narrative_bias": "ai-practitioner",
+    "tags": ["host", "ai", "tier1"],
+    "notes": "Frequent high-quality AI roundtables."
+  },
+  {
+    "handle": "HBCoop_",
+    "display_name": "HB Coop",
+    "aliases": [],
+    "profile_url": "https://x.com/HBCoop_",
+    "recurring_topics": ["genai", "ai-news", "weekly-recap"],
+    "narrative_bias": "ai-builder",
+    "tags": ["host", "ai", "tier1"],
+    "notes": "GenAI Friday recaps + practical AI breakdowns."
+  },
+  {
+    "handle": "AdrianDittmann",
+    "display_name": "Adrian Dittmann",
+    "aliases": [],
+    "profile_url": "https://x.com/AdrianDittmann",
+    "recurring_topics": ["ai", "strategy", "emerging-tech"],
+    "narrative_bias": "ai-strategist",
+    "tags": ["host", "ai"],
+    "notes": "AI strategy + forward-thinking tech takes."
+  },
+  {
+    "handle": "Jason",
+    "display_name": "Jason Calacanis",
+    "aliases": [],
+    "profile_url": "https://x.com/Jason",
+    "recurring_topics": ["startups", "ai", "venture", "business"],
+    "narrative_bias": "vc-operator",
+    "tags": ["host", "ai", "vc"],
+    "notes": "Startup + AI x business crossovers (All-In adjacent)."
+  },
+  {
+    "handle": "reAlpha",
+    "display_name": "reAlpha",
+    "aliases": [],
+    "profile_url": "https://x.com/reAlpha",
+    "recurring_topics": ["ai", "real-estate", "mortgage", "proptech"],
+    "narrative_bias": "ai-vertical",
+    "tags": ["host", "ai", "vertical"],
+    "notes": "AI x real estate / mortgage vertical."
+  }
+]

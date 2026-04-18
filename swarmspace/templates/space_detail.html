@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ space.title }} · SwarmSpace{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ space.title }}</h1>
+  <p class="muted">{{ space.host or '—' }} · {{ space.platform }} · {{ space.recorded_at }}</p>
+  {% if space.source_url %}<p><a href="{{ space.source_url }}" target="_blank">Source artifact</a></p>{% endif %}
+  {% if space.description %}<p>{{ space.description }}</p>{% endif %}
+  <p>
+    <a class="pill" href="/spaces/{{ space.id }}/memo">signal memo →</a>
+    <a class="pill" href="/api/spaces/{{ space.id }}">json →</a>
+  </p>
+</section>
+
+<section class="card">
+  <h2>Transcript blocks ({{ blocks|length }})</h2>
+  <p class="muted small">Click a block to expand the score breakdown. Color = grade.</p>
+  <div class="blocks">
+    {% for b in blocks %}
+      {% set sp = speakers.get(b.speaker_id) %}
+      <details class="block" style="border-left:4px solid {{ b.grade|grade_color }};">
+        <summary>
+          <span class="block-seq">#{{ b.seq }}</span>
+          <span class="block-speaker">{{ sp.handle if sp else '—' }}</span>
+          <span class="block-topic">{{ b.topic_guess or '—' }}</span>
+          <span class="pill" style="background:{{ b.grade|grade_color }};color:#111;">{{ b.grade }}</span>
+          <span class="muted small">sig {{ '%.2f'|format(b.signal_score) }} · nov {{ '%.2f'|format(b.novelty) }} · tr {{ '%.2f'|format(b.truth_risk) }}</span>
+        </summary>
+        <p>{{ b.cleaned_text }}</p>
+        <table class="scores">
+          <tr><th>Transcript quality</th><td>{{ '%.2f'|format(b.transcript_quality) }}</td></tr>
+          <tr><th>Signal density</th><td>{{ '%.2f'|format(b.signal_density) }}</td></tr>
+          <tr><th>Novelty</th><td>{{ '%.2f'|format(b.novelty) }}</td></tr>
+          <tr><th>Disagreement richness</th><td>{{ '%.2f'|format(b.disagreement_richness) }}</td></tr>
+          <tr><th>Actionability</th><td>{{ '%.2f'|format(b.actionability) }}</td></tr>
+          <tr><th>Truth risk</th><td>{{ '%.2f'|format(b.truth_risk) }}</td></tr>
+          <tr><th>Quote quality</th><td>{{ '%.2f'|format(b.quote_quality) }}</td></tr>
+          <tr><th><strong>Signal score</strong></th><td><strong>{{ '%.2f'|format(b.signal_score) }}</strong></td></tr>
+        </table>
+        <pre class="explain">{{ b.score_explain | tojson(indent=2) }}</pre>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
