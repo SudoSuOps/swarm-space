@@ -1,0 +1,82 @@
+[
+  {
+    "handle": "MitchMartan98",
+    "display_name": "Mitchell Martan",
+    "aliases": [],
+    "profile_url": "https://x.com/MitchMartan98",
+    "recurring_topics": ["macro", "liquidity", "rates", "credit", "fed"],
+    "narrative_bias": "macro-liquidity",
+    "tags": ["host", "macro"],
+    "notes": "Weekly with TheLongInvest, TheValueTrade, ShowXR. Liquidity-cycle numeric assertions on Fed balance-sheet impacts and credit spreads; regular pushback on rate-path forecasts with Treasury auction data."
+  },
+  {
+    "handle": "gnoble79",
+    "display_name": "George Noble",
+    "aliases": [],
+    "profile_url": "https://x.com/gnoble79",
+    "recurring_topics": ["macro", "fiat-liquidity", "credit-cycle", "repo"],
+    "narrative_bias": "macro-liquidity",
+    "tags": ["host", "macro", "tier1"],
+    "notes": "Frequent (2x/week) with Michael Howell + liquidity experts. Fiat-liquidity flow models and global credit-cycle metrics; guests challenge cycle timing with specific bank reserve and repo data."
+  },
+  {
+    "handle": "0Equilibrium",
+    "display_name": "0Equilibrium",
+    "aliases": [],
+    "profile_url": "https://x.com/0Equilibrium",
+    "recurring_topics": ["macro", "rates", "credit", "inflation", "yield-curve"],
+    "narrative_bias": "macro-analyst",
+    "tags": ["host", "macro"],
+    "notes": "Weekly with macro analysts. Rate-path models and credit-condition numeric assertions; disagreement on inflation prints using CPI/PPI components and yield-curve data."
+  },
+  {
+    "handle": "WOLF_Financial",
+    "display_name": "WOLF_Financial",
+    "aliases": [],
+    "profile_url": "https://x.com/WOLF_Financial",
+    "recurring_topics": ["macro", "futures", "rates", "cot", "positioning"],
+    "narrative_bias": "macro-trader",
+    "tags": ["host", "macro", "tier1"],
+    "notes": "Weekly with mikalche, MapleStax, StockMKTNewz. Futures positioning and rate-impact numeric claims; live disagreement on macro data releases with CFTC commitment-of-traders metrics."
+  },
+  {
+    "handle": "MySpace_X_",
+    "display_name": "The More You Know",
+    "aliases": [],
+    "profile_url": "https://x.com/MySpace_X_",
+    "recurring_topics": ["macro", "fed", "liquidity-injection", "treasury"],
+    "narrative_bias": "macro-fed-skeptic",
+    "tags": ["host", "macro"],
+    "notes": "Weekly with Fed-policy skeptics. Fed balance-sheet and liquidity-injection numeric assertions; guests push back on cover-up narratives with public Treasury and bank-flow data."
+  },
+  {
+    "handle": "MacroAlf",
+    "display_name": "Alfonso Peccatiello",
+    "aliases": [],
+    "profile_url": "https://x.com/MacroAlf",
+    "recurring_topics": ["macro", "global-liquidity", "credit-spreads", "ecb", "boj"],
+    "narrative_bias": "macro-institutional",
+    "tags": ["host", "macro", "tier1"],
+    "notes": "Bi-weekly with liquidity-focused guests. Global liquidity index updates and credit-spread forecasts; concrete disagreement on policy lags citing ECB/BoJ flow data."
+  },
+  {
+    "handle": "Iambosslady9",
+    "display_name": "Iam Boss Lady",
+    "aliases": [],
+    "profile_url": "https://x.com/Iambosslady9",
+    "recurring_topics": ["macro", "us30", "xauusd", "btc-crossover", "positioning"],
+    "narrative_bias": "macro-trader",
+    "tags": ["host", "macro"],
+    "notes": "Weekly with PippyBanks, trading panel. US30 / XAUUSD rate-flow numeric assertions with BTC crossover; guests challenge positioning with COT and on-chain data."
+  },
+  {
+    "handle": "NuonFinance",
+    "display_name": "NuonFinance",
+    "aliases": [],
+    "profile_url": "https://x.com/NuonFinance",
+    "recurring_topics": ["macro", "credit", "fiat-liquidity", "stablecoin", "defi-yield"],
+    "narrative_bias": "macro-defi",
+    "tags": ["host", "macro", "defi"],
+    "notes": "Bi-weekly with MidasRWA, Truflation. Yield-bearing stablecoin liquidity and inflation-hedge numeric assertions; disagreement on DeFi yields with on-chain TVL and collateral data."
+  }
+]

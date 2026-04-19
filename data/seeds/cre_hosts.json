@@ -1,0 +1,82 @@
+[
+  {
+    "handle": "realEstateTrent",
+    "display_name": "StripMallGuy",
+    "aliases": [],
+    "profile_url": "https://x.com/realEstateTrent",
+    "recurring_topics": ["cre", "retail", "strip-mall", "cap-rates", "tenant-canvassing"],
+    "narrative_bias": "cre-retail-operator",
+    "tags": ["host", "cre", "tier1"],
+    "notes": "Bi-weekly Spaces with Bob Knakal. Concrete retail strip-mall cap-rate and deal-size claims with tenant-canvassing data; guests push back on financing assumptions with brokerage transaction metrics."
+  },
+  {
+    "handle": "AvivaRealEstate",
+    "display_name": "Aviva Sonenreich",
+    "aliases": [],
+    "profile_url": "https://x.com/AvivaRealEstate",
+    "recurring_topics": ["cre", "industrial", "warehouse", "net-lease", "supply-chain"],
+    "narrative_bias": "cre-industrial-broker",
+    "tags": ["host", "cre"],
+    "notes": "Weekly Spaces with various industrial brokers. Numeric warehouse absorption rates, net-lease cap rates and supply-chain flow assertions; regular disagreement on debt rollover risks citing bank CRE exposure data."
+  },
+  {
+    "handle": "ChrisDrz",
+    "display_name": "Chris Drzyzga",
+    "aliases": [],
+    "profile_url": "https://x.com/ChrisDrz",
+    "recurring_topics": ["cre", "industrial", "data-centers", "power", "leasing"],
+    "narrative_bias": "cre-industrial-broker",
+    "tags": ["host", "cre"],
+    "notes": "Weekly with KennyAlves94133. Industrial leasing volume and power-availability metrics for data-center conversions; guests challenge cap-rate compression with specific debt-market spreads."
+  },
+  {
+    "handle": "DMAC_19",
+    "display_name": "Drew McAllister",
+    "aliases": [],
+    "profile_url": "https://x.com/DMAC_19",
+    "recurring_topics": ["cre", "brokerage", "cold-storage", "deal-flow"],
+    "narrative_bias": "cre-broker",
+    "tags": ["host", "cre"],
+    "notes": "Weekly with various brokerage guests. Brokerage deal-flow numbers and cold-storage occupancy assertions; pushback on market-bottom calls using capital-markets debt-service data."
+  },
+  {
+    "handle": "Gordon_CRE",
+    "display_name": "Gordon Lamphere",
+    "aliases": [],
+    "profile_url": "https://x.com/Gordon_CRE",
+    "recurring_topics": ["cre", "industrial", "r-and-d", "net-lease", "grid"],
+    "narrative_bias": "cre-industrial-broker",
+    "tags": ["host", "cre"],
+    "notes": "Weekly with MIT City Science guests. Industrial R&D space demand metrics and net-lease capital-stack claims; disagreement on grid constraints with concrete power-usage data."
+  },
+  {
+    "handle": "connectCRE",
+    "display_name": "Connect Commercial Real Estate",
+    "aliases": [],
+    "profile_url": "https://x.com/connectCRE",
+    "recurring_topics": ["cre", "industrial", "office-conversion", "publication"],
+    "narrative_bias": "cre-publication",
+    "tags": ["host", "cre", "publication"],
+    "notes": "Weekly with sector-specific brokers. Q4 industrial absorption and office-to-industrial conversion deal sizes; guests debate liquidity with bank CRE loan-flow numbers."
+  },
+  {
+    "handle": "EstateX",
+    "display_name": "EstateX",
+    "aliases": [],
+    "profile_url": "https://x.com/EstateX",
+    "recurring_topics": ["cre", "rwa", "tokenization", "on-chain-settlement"],
+    "narrative_bias": "cre-rwa",
+    "tags": ["host", "cre", "rwa"],
+    "notes": "Weekly with Crypto_Birb, QuintenFrancois. RWA tokenization of CRE assets with deal-size and capital-flow numeric claims; disagreement on institutional adoption citing on-chain settlement data."
+  },
+  {
+    "handle": "BinaryxPlatform",
+    "display_name": "BinaryxPlatform",
+    "aliases": [],
+    "profile_url": "https://x.com/BinaryxPlatform",
+    "recurring_topics": ["cre", "rwa", "tokenization", "liquidity"],
+    "narrative_bias": "cre-rwa",
+    "tags": ["host", "cre", "rwa"],
+    "notes": "Weekly with institutional real-estate guests. Tokenized CRE liquidity and secondary-market spread assertions; guests challenge with traditional debt-market benchmarks."
+  }
+]

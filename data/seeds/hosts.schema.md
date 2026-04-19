@@ -1,6 +1,8 @@
 # Host seeds
 
-Drop hosts into `btc_hosts.json` and `ai_hosts.json` using the schema below.
+Drop hosts into any `*_hosts.json` file (one per lane) using the schema below.
+Current files: `btc_hosts.json`, `ai_hosts.json`, `cre_hosts.json`,
+`macro_hosts.json`, `crypto_hosts.json`, `energy_hosts.json`.
 `scripts/seed_hosts.py` upserts them into the `speakers` table — no Space ingest
 needed. Rolling stats (`avg_signal_score`, `total_appearances`, …) stay 0
 until the speaker actually shows up in an ingested Space.

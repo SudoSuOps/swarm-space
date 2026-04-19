@@ -1,0 +1,12 @@
+[
+  {
+    "handle": "Chronara_ai",
+    "display_name": "ChronaraAI",
+    "aliases": [],
+    "profile_url": "https://x.com/Chronara_ai",
+    "recurring_topics": ["energy", "datacenter", "orbital-compute", "depin", "grid"],
+    "narrative_bias": "depin-orbital",
+    "tags": ["host", "energy", "depin"],
+    "notes": "Weekly with DePIN / orbital compute panel. Orbital compute power efficiency and grid-constraint numeric claims; disagreement on terrestrial datacenter MW demand with satellite telemetry data."
+  }
+]

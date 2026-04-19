@@ -27,6 +27,9 @@ edge_queue/
 exports/*
 !exports/.gitkeep
 
+# Graphify output (generated knowledge-graph snapshots, not source)
+graphify-out/
+
 # IDE / OS
 .idea/
 .vscode/

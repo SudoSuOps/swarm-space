@@ -118,5 +118,15 @@
     "narrative_bias": "altcoin",
     "tags": ["host", "altcoin"],
     "notes": "Project-side ecosystem Spaces."
+  },
+  {
+    "handle": "NigeriaWomenBTC",
+    "display_name": "NigeriaWomenBTC",
+    "aliases": [],
+    "profile_url": "https://x.com/NigeriaWomenBTC",
+    "recurring_topics": ["bitcoin", "adoption", "on-chain", "etf-flows", "wallet-clusters"],
+    "narrative_bias": "btc-adoption",
+    "tags": ["host", "btc", "adoption"],
+    "notes": "Weekly with BTC educators. On-chain BTC adoption metrics and structural hodl-flow claims; guests debate ETF inflow data with wallet-cluster analysis."
   }
 ]

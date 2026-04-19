@@ -48,5 +48,65 @@
     "narrative_bias": "ai-vertical",
     "tags": ["host", "ai", "vertical"],
     "notes": "AI x real estate / mortgage vertical."
+  },
+  {
+    "handle": "LadyTraderRa",
+    "display_name": "LadyTraderRa",
+    "aliases": [],
+    "profile_url": "https://x.com/LadyTraderRa",
+    "recurring_topics": ["ai-infra", "agents", "edge-compute", "hardware", "on-chain"],
+    "narrative_bias": "ai-infra-agents",
+    "tags": ["host", "ai", "infra", "agents"],
+    "notes": "Weekly with CryptoEmpressX, Lysss302, LowQ_eth. AI hardware training costs, edge-compute metrics and agent on-chain usage data; pushback on scalability claims with model-parameter counts."
+  },
+  {
+    "handle": "lordbarmz",
+    "display_name": "Barmz",
+    "aliases": [],
+    "profile_url": "https://x.com/lordbarmz",
+    "recurring_topics": ["ai-infra", "depin", "orbital-compute", "grid", "datacenter"],
+    "narrative_bias": "ai-infra-depin",
+    "tags": ["host", "ai", "infra", "depin"],
+    "notes": "Weekly with Chronara_ai team. DePIN supernode power draw and orbital-compute latency metrics; disagreement on grid constraints with datacenter MW demand data."
+  },
+  {
+    "handle": "deep3labs",
+    "display_name": "deep3labs",
+    "aliases": [],
+    "profile_url": "https://x.com/deep3labs",
+    "recurring_topics": ["ai-infra", "agents", "on-chain", "training-hardware", "edge"],
+    "narrative_bias": "ai-infra-agents",
+    "tags": ["host", "ai", "infra", "agents", "web3"],
+    "notes": "Weekly with AI/Web3 analysts. On-chain AI agent transaction volumes and training-hardware utilization; numeric assertions on edge data costs with pushback from guests."
+  },
+  {
+    "handle": "RealDylanSwartz",
+    "display_name": "Real Dylan Swartz",
+    "aliases": [],
+    "profile_url": "https://x.com/RealDylanSwartz",
+    "recurring_topics": ["ai-infra", "hardware-benchmarks", "gpu-clusters", "datacenter-power"],
+    "narrative_bias": "ai-infra-hardware",
+    "tags": ["host", "ai", "infra", "hardware"],
+    "notes": "Weekly with AI infrastructure guests. Agent hardware benchmarks and data-center power metrics; disagreement on training-run costs citing specific GPU cluster data."
+  },
+  {
+    "handle": "visual_jeht",
+    "display_name": "Jeht",
+    "aliases": [],
+    "profile_url": "https://x.com/visual_jeht",
+    "recurring_topics": ["ai-infra", "agents", "marketplace", "on-chain-adoption"],
+    "narrative_bias": "ai-infra-agents",
+    "tags": ["host", "ai", "infra", "agents"],
+    "notes": "Weekly with LPandaDEX community. AI agent marketplace transaction metrics and infra costs; pushback on adoption speed with on-chain usage data."
+  },
+  {
+    "handle": "cafetothemoon",
+    "display_name": "cryptocafe",
+    "aliases": [],
+    "profile_url": "https://x.com/cafetothemoon",
+    "recurring_topics": ["ai-infra", "agents", "trading-agents", "on-chain-execution", "backtests"],
+    "narrative_bias": "ai-agents-trading",
+    "tags": ["host", "ai", "infra", "agents", "trading"],
+    "notes": "Weekly with trading-agent panel. Constrained-autonomy AI trading metrics and on-chain execution data; numeric disagreement on over-automation risks with backtested model performance."
   }
 ]

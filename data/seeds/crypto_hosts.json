@@ -1,0 +1,62 @@
+[
+  {
+    "handle": "mikealfred",
+    "display_name": "Mike Alfred",
+    "aliases": [],
+    "profile_url": "https://x.com/mikealfred",
+    "recurring_topics": ["bitcoin", "on-chain", "miners", "hash-rate", "exchange-flows"],
+    "narrative_bias": "btc-onchain",
+    "tags": ["host", "btc", "onchain", "tier1"],
+    "notes": "Weekly with value-investor panel. BTC miner hash-rate and on-chain flow numeric assertions; disagreement on cycle tops with exchange-flow and UTXO data."
+  },
+  {
+    "handle": "ZyptoApp",
+    "display_name": "ZyptoApp",
+    "aliases": [],
+    "profile_url": "https://x.com/ZyptoApp",
+    "recurring_topics": ["bitcoin", "ethereum", "on-chain", "structural-flows", "glassnode"],
+    "narrative_bias": "crypto-onchain",
+    "tags": ["host", "btc", "eth", "onchain"],
+    "notes": "Weekly with crypto data analysts. BTC/ETH structural flow and on-chain volume assertions; pushback on liquidity narratives with Glassnode-style metrics."
+  },
+  {
+    "handle": "StandardinGold",
+    "display_name": "Standard in Gold",
+    "aliases": [],
+    "profile_url": "https://x.com/StandardinGold",
+    "recurring_topics": ["bitcoin", "gold", "cycle-phases", "reserves", "structural-flows"],
+    "narrative_bias": "btc-gold-cycle",
+    "tags": ["host", "btc", "gold", "onchain"],
+    "notes": "Weekly with gold-BTC cycle panel. BTC/gold correlation flows and on-chain structural assertions; numeric disagreement on cycle phases with reserve-flow data."
+  },
+  {
+    "handle": "CryptoEmpressX",
+    "display_name": "CryptoEmpressX",
+    "aliases": [],
+    "profile_url": "https://x.com/CryptoEmpressX",
+    "recurring_topics": ["bitcoin", "ethereum", "on-chain", "whale-flows", "ai-agents"],
+    "narrative_bias": "crypto-onchain",
+    "tags": ["host", "btc", "eth", "onchain", "ai"],
+    "notes": "Weekly with AI/RWA co-hosts. On-chain BTC/ETH whale-flow and agent-interaction metrics; pushback on hype with specific transaction-volume data."
+  },
+  {
+    "handle": "CoinHunterAMA",
+    "display_name": "Coin Hunter",
+    "aliases": [],
+    "profile_url": "https://x.com/CoinHunterAMA",
+    "recurring_topics": ["bitcoin", "ethereum", "on-chain", "liquidity", "exchange-inflows"],
+    "narrative_bias": "crypto-onchain",
+    "tags": ["host", "btc", "eth", "onchain"],
+    "notes": "Weekly AMA panel. On-chain deal-flow and liquidity assertions for BTC/ETH; guests debate with wallet-cluster and exchange inflow metrics."
+  },
+  {
+    "handle": "BluntCap",
+    "display_name": "Blunt",
+    "aliases": [],
+    "profile_url": "https://x.com/BluntCap",
+    "recurring_topics": ["bitcoin", "ethereum", "staking", "mev", "on-chain"],
+    "narrative_bias": "crypto-onchain",
+    "tags": ["host", "btc", "eth", "onchain", "mev"],
+    "notes": "Weekly with printr ecosystem. On-chain staking and MEV flow numeric claims; disagreement on innovation cycles with protocol-level data."
+  }
+]
